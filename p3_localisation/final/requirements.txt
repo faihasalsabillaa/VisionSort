@@ -1,0 +1,7 @@
+# Install with:  py -m pip install -r requirements.txt
+pillow
+numpy
+opencv-python
+ultralytics
+torch
+torchvision
