@@ -1,10 +1,4 @@
-r"""Live VisionSort demo with a webcam: P1 detects, P2 classifies, P3 sorts and draws the output screen.
-Run in the testing (or final) folder:  py live_demo.py
-                                       py live_demo.py --camera 1 --team week5
-On a computer without the teammates folder, point it at any folder that holds P1's and P2's files, e.g.
-P2's handoff folder (it has inference.py, models/, and copies of P1's p1_detector.py and best.pt):
-                                       py live_demo.py --models "G:\My Drive\capstone_p2\handoff"
-Keys in the window: q = quit, s = save a screenshot."""
+
 import argparse
 import sys
 import threading
@@ -21,19 +15,19 @@ from pipeline import FLIP, P2Classifier, VisionSort, bgr_to_pil, iou, load_p2_we
 from simulation import render_image
 
 LOCALISATION_DIR = Path(__file__).resolve().parent.parent
-LIVE_IMGSZ = 640        # webcam frames are usually 640x480: enlarging them to P1's default 960 only costs time
-KEEP_CONF = 0.4         # P1's detection threshold: an object already on screen stays while P1 is at least this sure
-SHOW_CONF = 0.7         # ...but a new object only appears once P1 has been at least this sure (rule B's threshold)
-APPEAR_FRAMES = 2       # analysed frames an object must be seen in before it appears
-GRACE_FRAMES = 2        # analysed frames an object may be missed before it disappears
-VOTES = 6               # P2's guesses (from the most recent frames) that vote on an object's material
-RECHECK_EVERY = 5       # once P2 agrees with itself about an object, ask P2 again only every this many frames
-SETTLED_SHARE = 0.75    # ...where "agrees" = all VOTES guesses in, and the winner has 75% of the support
+LIVE_IMGSZ = 640        
+KEEP_CONF = 0.4         
+SHOW_CONF = 0.7        
+APPEAR_FRAMES = 2       
+GRACE_FRAMES = 2        
+VOTES = 6               
+RECHECK_EVERY = 5       
+SETTLED_SHARE = 0.75    
 
-# Collect mode (--collect): keys 1-6 save the biggest object on screen as a labelled photo for P2's retraining
+
 COLLECT_DIR = LOCALISATION_DIR / "collected"
 COLLECT_KEYS = {"1": "Plastic", "2": "Paper", "3": "Metal", "4": "Glass", "5": "Styrofoam", "6": "Contaminated waste"}
-COLLECT_CONF = 0.25     # collect mode shows weaker detections too (shiny metal often gets low confidence)
+COLLECT_CONF = 0.25     
 
 
 @dataclass
@@ -41,12 +35,12 @@ class Track:
     """One object followed from frame to frame."""
     id: int
     box: list[float]
-    best_conf: float                        # P1's highest confidence for this object so far
-    hits: int = 1                           # analysed frames it was seen in
-    misses: int = 0                         # analysed frames in a row it was not seen in
+    best_conf: float                       
+    hits: int = 1                           
+    misses: int = 0                       
     shown: bool = False
-    votes: deque = field(default_factory=lambda: deque(maxlen=VOTES))   # (material, P2's confidence)
-    since_check: int = 0                    # analysed frames since P2 last looked at this object
+    votes: deque = field(default_factory=lambda: deque(maxlen=VOTES))   
+    since_check: int = 0                    
 
     def material(self) -> tuple[str, float]:
         """P2's guesses over the last frames, each weighted by its confidence: the material with the most
@@ -69,10 +63,7 @@ class Track:
 
 
 class Tracker:
-    """Follows objects between analysed frames, so they don't flicker and their material is voted on.
-    An object appears once it has been seen in `appear` frames and P1 was at least `show_conf` sure once;
-    it then stays while P1 is at least `keep_conf` sure, and survives up to `grace` missed frames.
-    A one-frame reflection never appears."""
+   
 
     def __init__(self, appear: int = APPEAR_FRAMES, show_conf: float = SHOW_CONF, keep_conf: float = KEEP_CONF,
                  grace: int = GRACE_FRAMES, min_overlap: float = 0.3, recheck: int = RECHECK_EVERY):
@@ -82,13 +73,12 @@ class Tracker:
         self.next_id = 0
 
     def match(self, box) -> Track | None:
-        """The existing track that overlaps this box most (at least min_overlap), if any."""
+      
         best = max(self.tracks, key=lambda t: iou(box, t.box), default=None)
         return best if best is not None and iou(box, best.box) >= self.min_overlap else None
 
     def needs_material(self, box) -> bool:
-        """Should P2 look at this box in this frame? Yes for new or undecided objects; for settled ones
-        only every `recheck` frames. This saves most of P2's work while the same items stay in view."""
+      
         track = self.match(box)
         return track is None or not track.settled() or track.since_check + 1 >= self.recheck
 
@@ -97,7 +87,7 @@ class Tracker:
         material is None when P2 didn't look at that box this frame (see needs_material).
         Returns the tracks to show."""
         detections = [d for d in detections if d["det_conf"] >= self.keep_conf]
-        # Pair detections with existing tracks, best overlap first
+     
         pairs = sorted(((iou(d["box"], t.box), di, ti) for di, d in enumerate(detections)
                         for ti, t in enumerate(self.tracks)), reverse=True)
         used_d, used_t = set(), set()
@@ -121,7 +111,7 @@ class Tracker:
                 track.misses += 1
         self.tracks = [t for t in self.tracks if t.misses <= self.grace]
         for di, d in enumerate(detections):
-            if di not in used_d and d["material"] is not None:     # something new
+            if di not in used_d and d["material"] is not None:     
                 track = Track(self.next_id, d["box"], d["det_conf"])
                 track.votes.append((d["material"], d["confidence"]))
                 self.tracks.append(track)
@@ -172,14 +162,14 @@ class Analyser(threading.Thread):
         super().__init__(daemon=True)
         self.visionsort = visionsort
         self.tracker = tracker
-        self.lock = threading.Lock()        # the main loop and this thread share the variables below
-        self.photo = None                   # newest camera frame, waiting to be analysed
+        self.lock = threading.Lock()       
+        self.photo = None                   
         self.frame, self.items, self.rate = None, [], 0.0
         self.running = True
 
     def submit(self, photo):
         with self.lock:
-            self.photo = photo              # older frames that weren't analysed yet are simply skipped
+            self.photo = photo            
 
     def latest(self):
         with self.lock:
@@ -235,8 +225,8 @@ def load_team(version: str, models: str | None = None, p2_weights: str | None = 
     for folder in {p1_dir, p2_dir}:
         sys.path.insert(0, str(folder))
     sys.dont_write_bytecode = True
-    import inference                        # P2 (loads the ResNet-18)
-    import p1_detector                      # P1
+    import inference                        
+    import p1_detector                      
     if p2_weights:
         if not Path(p2_weights).exists():
             sys.exit(f"Can't find the fine-tuned model {p2_weights}. Make it with: py finetune_p2.py")
@@ -258,22 +248,22 @@ def main():
     parser.add_argument("--p2-weights", help="a fine-tuned P2 model from finetune_p2.py, e.g. ..\\finetuned\\p2_finetuned.pt")
     args = parser.parse_args()
 
-    import cv2                              # only needed for the camera and the window
+    import cv2                             
     import numpy as np
 
     print("Loading P1's detector and P2's classifier ...")
     detector, classify = load_team(args.team, args.models, args.p2_weights)
-    if args.collect:                        # show weak detections at once: only boxes are needed, not sorting
+    if args.collect:                        
         args.conf, args.appear = min(args.conf, COLLECT_CONF), 1
     detector.conf = args.conf
-    if hasattr(detector, "imgsz"):          # P1's v1.1 detector
+    if hasattr(detector, "imgsz"):          
         detector.imgsz = args.imgsz
     analyser = Analyser(VisionSort(detector, classify),
                         Tracker(appear=args.appear, show_conf=args.conf if args.collect else SHOW_CONF,
                                 keep_conf=args.conf, grace=args.grace))
     analyser.start()
 
-    backend = cv2.CAP_DSHOW if sys.platform == "win32" else cv2.CAP_ANY      # opens faster on Windows
+    backend = cv2.CAP_DSHOW if sys.platform == "win32" else cv2.CAP_ANY      
     camera = cv2.VideoCapture(args.camera, backend)
     if not camera.isOpened():
         sys.exit(f"Can't open camera {args.camera}. Close other apps using it, or try --camera 1.")
@@ -292,13 +282,13 @@ def main():
             print("The camera stopped sending frames.")
             break
         photo = bgr_to_pil(frame_bgr)
-        analyser.submit(photo)                                             # the background thread analyses it
-        frame, items, rate = analyser.latest()                             # the newest finished analysis
+        analyser.submit(photo)                                            
+        frame, items, rate = analyser.latest()                             
         frame = frame or Frame("live", photo.width, photo.height, None, [], [])
 
-        # The current camera image, with the tracked objects from the newest analysis on top
+        
         shown_photo = photo
-        if args.collect:                    # the green square that is saved when P1 finds nothing
+        if args.collect:                   
             shown_photo = photo.copy()
             ImageDraw.Draw(shown_photo).rectangle(guide_box(photo.width, photo.height), outline=(59, 162, 114), width=3)
         screen = cv2.cvtColor(np.array(render_image(frame, items, photo=shown_photo)), cv2.COLOR_RGB2BGR)
