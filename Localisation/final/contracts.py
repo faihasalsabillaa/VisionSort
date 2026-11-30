@@ -12,21 +12,21 @@ from dataclasses import dataclass, asdict, fields
 @dataclass
 class Detection:
     """One object found by P1's YOLO detector."""
-    id: int                    # unique within the frame; P2 refers back to it
-    bbox_xyxy: list[float]     # [x1, y1, x2, y2] in pixels, origin = top-left corner
-    det_class: str             # YOLO's own label, e.g. "bottle"
-    det_confidence: float      # 0.0 - 1.0
+    id: int                    
+    bbox_xyxy: list[float]     
+    det_class: str             
+    det_confidence: float      
 
 
 @dataclass
 class Classification:
     """P2's waste category for one detected object (the cropped box)."""
-    detection_id: int          # matches Detection.id
-    category: str              # e.g. "plastic", "paper", "glass", "metal", "cardboard", "trash"
-    confidence: float          # 0.0 - 1.0
+    detection_id: int          
+    category: str              
+    confidence: float          
 
     def __post_init__(self):
-        # P2 might send "Plastic" or " plastic "; bins.py expects "plastic"
+       
         self.category = self.category.strip().lower()
 
 
@@ -46,10 +46,10 @@ class LocalisedItem:
     detection_id: int
     category: str
     confidence: float
-    centre_px: tuple[float, float]     # (x, y) in pixels
-    centre_norm: tuple[float, float]   # (x, y) scaled to 0-1, independent of image size
-    grid_cell: tuple[int, int]         # (row, col)
-    zone: str                          # e.g. "top-left"
+    centre_px: tuple[float, float]     
+    centre_norm: tuple[float, float]   
+    grid_cell: tuple[int, int]         
+    zone: str                          
     bin_id: str
 
 
@@ -60,7 +60,7 @@ def _build(cls, entry: dict, where: str):
     if missing:
         raise ValueError(f"{where} is missing {missing}. "
                          f"It has {list(entry)}, but needs {expected}.")
-    # Extra fields are ignored, so P1/P2 can add their own info without breaking P3.
+    
     return cls(**{name: entry[name] for name in expected})
 
 
@@ -92,7 +92,7 @@ def frame_from_p1(result: dict, image_path: str | None = None) -> Frame:
         height=height,
         image_path=image_path,
         detections=[Detection(d["object_id"], d["bbox_xyxy"], "waste", d["confidence"]) for d in dets],
-        # A detection P2 has not classified yet has category None: leave it out, so it shows as "unknown"
+      
         classifications=[Classification(d["object_id"], d["category"], d["category_confidence"])
                          for d in dets if d.get("category") is not None],
     )
