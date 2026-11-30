@@ -1,20 +1,4 @@
-r"""Fine-tune P2's classifier on photos from our own demo setup (collected with: py live_demo.py --collect).
 
-It starts from P2's trained ResNet-18, so it keeps what P2's model already learned, and trains it a little
-further on Localisation\collected\<material>\*.jpg. P2's files are never changed: the result is saved as a
-separate file, finetuned\p2_finetuned.pt. At the end it compares P2's original model with the fine-tuned one
-on photos that were NOT used for training.
-
-Run in the testing (or final) folder:   py finetune_p2.py
-Options:  --epochs 8   --team week5   --models "folder with P2's files"   --test "folder of held-out photos"
-          --light normal   (only small lighting changes during training; the default "strong" also fakes dark,
-                            bright, warm, cold, blurry, grainy and shadowed versions of every photo)
-Then try it:   py live_demo.py --p2-weights ..\finetuned\p2_finetuned.pt
-
-Photos for checking: by default the LAST 20% of each material's photos (by the time in their file names) are
-kept aside. Photograph a few items you never trained on at the end, or put them in their own folder (same
-layout, one folder per material) and pass it with --test. Photos of the same item in training and checking
-make the result look better than it really is."""
 import argparse
 import copy
 import random
@@ -29,7 +13,7 @@ from live_demo import LOCALISATION_DIR, team_folders
 
 DATA_DIR = LOCALISATION_DIR / "collected"
 OUT_PATH = LOCALISATION_DIR / "finetuned" / "p2_finetuned.pt"
-CHECK_SHARE = 0.2       # share of each material's photos (the most recent ones) kept aside for checking
+CHECK_SHARE = 0.2       
 
 
 def load_p2(version: str = "week5", models: str | None = None):
@@ -71,7 +55,6 @@ def split(photos: dict[str, list[Path]], share: float = CHECK_SHARE):
     return train, check
 
 
-# ---------------------------------------------------------------- fake lighting for training
 
 def add_noise(image: Image.Image) -> Image.Image:
     """Grainy picture, like a webcam in a dark room."""
@@ -109,7 +92,7 @@ def training_augment(light: str = "strong"):
     ])
 
 
-# ---------------------------------------------------------------- training and checking
+
 
 def accuracy(model, inference, samples) -> tuple[float, dict]:
     """Share of photos the model gets right, overall and per class."""
@@ -138,7 +121,7 @@ def finetune(inference, train, check, epochs: int = 8, lr: float = 1e-4, batch_s
     torch.manual_seed(seed)
     random.seed(seed)
     np.random.seed(seed)
-    augment = training_augment(light)                       # random lighting etc., then P2's own preprocessing
+    augment = training_augment(light)                      
     to_input = lambda f: inference.inference_transform(augment(Image.open(f).convert("RGB")))
     index = {name: i for i, name in enumerate(inference.class_names)}
 
