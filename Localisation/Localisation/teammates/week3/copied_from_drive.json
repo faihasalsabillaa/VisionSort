@@ -1,0 +1,31 @@
+{
+  "version": "week3",
+  "copied_at": "2026-11-19T18:07:25",
+  "files": {
+    "p1/p1_detector.py": {
+      "from": "G:\\.shortcut-targets-by-id\\1WtIlsfH0wkikGreV2kU2rjKWgSSYVo2_\\capstone_p1\\handoff\\p1_detector.py",
+      "size_mb": 0.0,
+      "last_changed_on_drive": "2026-11-12T20:45"
+    },
+    "p1/best.pt": {
+      "from": "G:\\.shortcut-targets-by-id\\1WtIlsfH0wkikGreV2kU2rjKWgSSYVo2_\\capstone_p1\\handoff\\best.pt",
+      "size_mb": 5.42,
+      "last_changed_on_drive": "2026-11-12T20:45"
+    },
+    "p1/split_ids.json": {
+      "from": "G:\\.shortcut-targets-by-id\\1WtIlsfH0wkikGreV2kU2rjKWgSSYVo2_\\capstone_p1\\split_ids.json",
+      "size_mb": 0.01,
+      "last_changed_on_drive": "2026-11-05T18:52"
+    },
+    "p2/inference.py": {
+      "from": "G:\\.shortcut-targets-by-id\\1HWTA-x58OZAK2EE-UhxJomuNq3Yt4ckt\\capstone_p2\\inference.py",
+      "size_mb": 0.0,
+      "last_changed_on_drive": "2026-11-12T19:06"
+    },
+    "p2/models/resnet18_visionsort_best.pt": {
+      "from": "G:\\.shortcut-targets-by-id\\1HWTA-x58OZAK2EE-UhxJomuNq3Yt4ckt\\capstone_p2\\models\\resnet18_visionsort_best.pt",
+      "size_mb": 44.8,
+      "last_changed_on_drive": "2026-11-05T21:29"
+    }
+  }
+}

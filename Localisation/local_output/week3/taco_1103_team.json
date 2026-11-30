@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "image": "taco_1103",
+  "image_size": [
+    2275,
+    3235
+  ],
+  "inference_ms": 30.4,
+  "conf_threshold": 0.5,
+  "max_area": 0.7,
+  "detections": [
+    {
+      "object_id": 0,
+      "bbox_xyxy": [
+        1146.9,
+        1280.9,
+        1413.1,
+        1852.1
+      ],
+      "center": [
+        1280.0,
+        1566.5
+      ],
+      "center_norm": [
+        0.5626,
+        0.4842
+      ],
+      "confidence": 0.929,
+      "crop_path": null,
+      "category": "Plastic",
+      "category_confidence": 0.9698,
+      "bin": "Plastic & Metal"
+    },
+    {
+      "object_id": 1,
+      "bbox_xyxy": [
+        384.5,
+        975.7,
+        695.5,
+        1337.1
+      ],
+      "center": [
+        540.0,
+        1156.4
+      ],
+      "center_norm": [
+        0.2374,
+        0.3575
+      ],
+      "confidence": 0.922,
+      "crop_path": null,
+      "category": "Paper",
+      "category_confidence": 0.9649,
+      "bin": "Paper & Card"
+    },
+    {
+      "object_id": 2,
+      "bbox_xyxy": [
+        880.3,
+        893.2,
+        1115.3,
+        1547.9
+      ],
+      "center": [
+        997.8,
+        1220.6
+      ],
+      "center_norm": [
+        0.4386,
+        0.3773
+      ],
+      "confidence": 0.918,
+      "crop_path": null,
+      "category": "Glass",
+      "category_confidence": 0.9901,
+      "bin": "Glass"
+    }
+  ]
+}

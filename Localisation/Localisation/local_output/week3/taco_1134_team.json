@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "image": "taco_1134",
+  "image_size": [
+    3264,
+    2448
+  ],
+  "inference_ms": 33.8,
+  "conf_threshold": 0.5,
+  "max_area": 0.7,
+  "detections": [
+    {
+      "object_id": 0,
+      "bbox_xyxy": [
+        1103.6,
+        694.7,
+        1543.2,
+        1265.9
+      ],
+      "center": [
+        1323.4,
+        980.3
+      ],
+      "center_norm": [
+        0.4054,
+        0.4004
+      ],
+      "confidence": 0.923,
+      "crop_path": null,
+      "category": "Plastic",
+      "category_confidence": 0.9999,
+      "bin": "Plastic & Metal"
+    },
+    {
+      "object_id": 1,
+      "bbox_xyxy": [
+        2204.0,
+        1734.7,
+        2489.9,
+        2013.1
+      ],
+      "center": [
+        2347.0,
+        1873.9
+      ],
+      "center_norm": [
+        0.719,
+        0.7655
+      ],
+      "confidence": 0.906,
+      "crop_path": null,
+      "category": "Paper",
+      "category_confidence": 0.5473,
+      "bin": "Paper & Card"
+    }
+  ]
+}

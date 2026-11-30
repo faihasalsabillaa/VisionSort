@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "image": "taco_120",
+  "image_size": [
+    1824,
+    4000
+  ],
+  "inference_ms": 103.4,
+  "conf_threshold": 0.5,
+  "max_area": 0.7,
+  "detections": [
+    {
+      "object_id": 0,
+      "bbox_xyxy": [
+        659.8,
+        2417.2,
+        853.2,
+        2717.3
+      ],
+      "center": [
+        756.5,
+        2567.3
+      ],
+      "center_norm": [
+        0.4148,
+        0.6418
+      ],
+      "confidence": 0.81,
+      "crop_path": null,
+      "category": "Paper",
+      "category_confidence": 0.7939,
+      "bin": "Paper & Card"
+    }
+  ]
+}

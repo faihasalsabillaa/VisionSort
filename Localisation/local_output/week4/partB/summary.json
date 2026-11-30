@@ -1,0 +1,38 @@
+{
+  "team_version": "week4",
+  "photos": 225,
+  "iou_threshold": 0.5,
+  "min_confidence": 0.5,
+  "settings": {
+    "P1's handoff settings": {
+      "conf": 0.5,
+      "max_area": 0.4,
+      "objects_in_photos": 669,
+      "found": 257,
+      "missed": 412,
+      "false_detections": 47,
+      "right_material_found": 181,
+      "right_bin_found": 191
+    },
+    "our pipeline (MAX_AREA 0.7)": {
+      "conf": 0.5,
+      "max_area": 0.7,
+      "objects_in_photos": 669,
+      "found": 264,
+      "missed": 405,
+      "false_detections": 47,
+      "right_material_found": 187,
+      "right_bin_found": 197
+    },
+    "lower confidence (0.25)": {
+      "conf": 0.25,
+      "max_area": 0.7,
+      "objects_in_photos": 669,
+      "found": 308,
+      "missed": 361,
+      "false_detections": 154,
+      "right_material_found": 218,
+      "right_bin_found": 227
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.1",
+  "image": "taco_1134",
+  "image_size": [
+    3264,
+    2448
+  ],
+  "inference_ms": 189.0,
+  "conf_threshold": 0.5,
+  "max_area": 0.7,
+  "imgsz": 960,
+  "tiled": false,
+  "tile": null,
+  "detections": [
+    {
+      "object_id": 0,
+      "bbox_xyxy": [
+        2202.7,
+        1738.3,
+        2490.6,
+        2011.0
+      ],
+      "center": [
+        2346.7,
+        1874.6
+      ],
+      "center_norm": [
+        0.719,
+        0.7658
+      ],
+      "confidence": 0.932,
+      "crop_path": null,
+      "category": "Plastic",
+      "category_confidence": 0.5708,
+      "bin": "Plastic & Metal"
+    },
+    {
+      "object_id": 1,
+      "bbox_xyxy": [
+        1104.2,
+        695.2,
+        1539.9,
+        1271.4
+      ],
+      "center": [
+        1322.0,
+        983.3
+      ],
+      "center_norm": [
+        0.405,
+        0.4017
+      ],
+      "confidence": 0.926,
+      "crop_path": null,
+      "category": "Plastic",
+      "category_confidence": 0.9998,
+      "bin": "Plastic & Metal"
+    }
+  ]
+}

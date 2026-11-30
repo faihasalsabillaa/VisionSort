@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.1",
+  "image": "own_53ab44ae-cbeb-40e1-8755-ec8d010c2b35",
+  "image_size": [
+    1200,
+    1600
+  ],
+  "inference_ms": 97.4,
+  "conf_threshold": 0.5,
+  "max_area": 0.7,
+  "imgsz": 960,
+  "tiled": false,
+  "tile": null,
+  "detections": [
+    {
+      "object_id": 0,
+      "bbox_xyxy": [
+        733.5,
+        985.4,
+        1011.4,
+        1257.5
+      ],
+      "center": [
+        872.4,
+        1121.4
+      ],
+      "center_norm": [
+        0.727,
+        0.7009
+      ],
+      "confidence": 0.943,
+      "crop_path": null,
+      "category": "Paper",
+      "category_confidence": 0.8423,
+      "bin": "Paper & Card"
+    },
+    {
+      "object_id": 1,
+      "bbox_xyxy": [
+        81.6,
+        344.1,
+        474.2,
+        524.8
+      ],
+      "center": [
+        277.9,
+        434.4
+      ],
+      "center_norm": [
+        0.2316,
+        0.2715
+      ],
+      "confidence": 0.941,
+      "crop_path": null,
+      "category": "Paper",
+      "category_confidence": 0.8551,
+      "bin": "Paper & Card"
+    },
+    {
+      "object_id": 2,
+      "bbox_xyxy": [
+        349.6,
+        626.0,
+        679.6,
+        966.3
+      ],
+      "center": [
+        514.6,
+        796.2
+      ],
+      "center_norm": [
+        0.4288,
+        0.4976
+      ],
+      "confidence": 0.931,
+      "crop_path": null,
+      "category": "Plastic",
+      "category_confidence": 0.7761,
+      "bin": "Plastic & Metal"
+    },
+    {
+      "object_id": 3,
+      "bbox_xyxy": [
+        145.4,
+        615.9,
+        337.0,
+        809.0
+      ],
+      "center": [
+        241.2,
+        712.4
+      ],
+      "center_norm": [
+        0.201,
+        0.4453
+      ],
+      "confidence": 0.924,
+      "crop_path": null,
+      "category": "Plastic",
+      "category_confidence": 0.5664,
+      "bin": "Plastic & Metal"
+    },
+    {
+      "object_id": 4,
+      "bbox_xyxy": [
+        1031.9,
+        1016.9,
+        1099.4,
+        1074.1
+      ],
+      "center": [
+        1065.6,
+        1045.5
+      ],
+      "center_norm": [
+        0.888,
+        0.6534
+      ],
+      "confidence": 0.811,
+      "crop_path": null,
+      "category": "Paper",
+      "category_confidence": 0.5064,
+      "bin": "Paper & Card"
+    }
+  ]
+}

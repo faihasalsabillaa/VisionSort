@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.1",
+  "image": "taco_1093",
+  "image_size": [
+    3644,
+    2337
+  ],
+  "inference_ms": 184.0,
+  "conf_threshold": 0.5,
+  "max_area": 0.7,
+  "imgsz": 960,
+  "tiled": false,
+  "tile": null,
+  "detections": []
+}
